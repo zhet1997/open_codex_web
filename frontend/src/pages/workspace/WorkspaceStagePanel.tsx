@@ -2,10 +2,11 @@ import type { TFunction } from "i18next"
 import type { BomComponent, BomInfo } from "../../components/bomData"
 import { BomStagePanel } from "./BomStagePanel"
 import { CatchSupportingTableEditor } from "./CatchSupportingTableEditor"
+import { GeometryKernelPanel } from "./GeometryKernelPanel"
 import { LogStagePanel } from "./LogStagePanel"
 import { useLoadSimulationGuiData } from "./useLoadSimulationGuiData"
 import type { RunLogEntry } from "./runLogUtils"
-import { type WorkspaceVersionContext, usesCatchSupportingTable } from "./workspaceVersion"
+import { isGeometryKernelWorkspace, type WorkspaceVersionContext, usesCatchSupportingTable } from "./workspaceVersion"
 
 type ActivePanel = "bom" | "log" | "model" | "cad" | "paraview" | "comsol"
 
@@ -69,6 +70,7 @@ export function WorkspaceStagePanel({
 }: WorkspaceStagePanelProps) {
   const simulationLoad = useLoadSimulationGuiData(apiBase, activeContext)
   const canLoadSimulationData = showTools && (activePanel === "paraview" || activePanel === "comsol")
+  const showGeometryKernelPanel = showModel && activePanel === "model" && hasModelPreview && isGeometryKernelWorkspace(activeContext)
 
   return (
     <section className="wa-panel wa-stage">
@@ -107,7 +109,15 @@ export function WorkspaceStagePanel({
             </button>
           </div>
         )}
-        {showModel && activePanel === "model" ? (
+        {showGeometryKernelPanel ? (
+          <GeometryKernelPanel
+            activeContext={activeContext}
+            apiBase={apiBase}
+            onOpenViewer={() => onOpenExternalWindow(viewerHref)}
+            onRefreshWorkspaceViews={onRefreshWorkspaceViews}
+            viewerHref={viewerHref}
+          />
+        ) : showModel && activePanel === "model" ? (
           hasModelPreview ? (
             <iframe className="wa-viewer" title={t("workspace.stage.modelTitle")} src={viewerHref} />
           ) : (

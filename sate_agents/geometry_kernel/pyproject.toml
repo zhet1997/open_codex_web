@@ -1,0 +1,29 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "geometry-kernel"
+version = "0.1.0"
+description = "GeometryScene data kernel for satellite structure design workflows"
+requires-python = ">=3.9"
+dependencies = []
+
+[project.optional-dependencies]
+preview = ["cadquery"]
+test = ["pytest"]
+
+[project.scripts]
+geometry-kernel = "geometry_kernel.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/geometry_kernel"]
+force-include = { "src/checks.py" = "checks.py", "src/cli.py" = "cli.py", "src/model.py" = "model.py", "src/normalize.py" = "normalize.py", "src/preview.py" = "preview.py", "src/scene_io.py" = "scene_io.py", "src/scene_ops.py" = "scene_ops.py", "src/templates.py" = "templates.py" }
+
+[tool.pytest.ini_options]
+markers = [
+  "cadquery: tests that require CadQuery",
+  "freecad_rpc: tests that require a running FreeCAD RPC service",
+  "slow: slower integration tests",
+]
+testpaths = ["tests"]

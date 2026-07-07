@@ -17,6 +17,7 @@ export const NAV_ITEMS: AgentNavItem[] = [
 ]
 export const NAV_VIEWS: AgentWorkspaceView[] = ['workspace', 'bom', 'model', 'tools', 'log']
 export const WORKSPACE_GEOMETRY_AFTER_GLB_PATH = '01_cad/geometry_after.glb'
+export const WORKSPACE_GEOMETRY_KERNEL_PREVIEW_GLB_PATH = '01_geometry/live_preview.glb'
 export const CONVERSATION_HISTORY_RELATIVE_PATH = 'logs/conversation-history.json'
 export const CONVERSATION_PREVIEW_SESSION_LIMIT = 3
 export const CONVERSATION_PREVIEW_TURN_LIMIT = 12

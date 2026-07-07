@@ -1,5 +1,11 @@
 import { describe, expect, it } from "vitest"
-import { isThermalCadWorkspace, resolveWorkspaceVersionContext, type WorkspacesResponse } from "../../../src/pages/workspace/workspaceVersion"
+import {
+  getDefaultWorkspacePreviewGlbPath,
+  isGeometryKernelWorkspace,
+  isThermalCadWorkspace,
+  resolveWorkspaceVersionContext,
+  type WorkspacesResponse,
+} from "../../../src/pages/workspace/workspaceVersion"
 
 describe("resolveWorkspaceVersionContext", () => {
   it("does not reuse an effective version path when the workspace index reports no current version", () => {
@@ -102,5 +108,25 @@ describe("isThermalCadWorkspace", () => {
   it("does not allow unrelated workspaces", () => {
     expect(isThermalCadWorkspace({ workspaceId: "ws_lbk", versionDir: "/data/workspaces/ws_lbk/versions/v0001" })).toBe(false)
     expect(isThermalCadWorkspace({ workspaceName: "notthermal", workspaceId: "ws_notthermal" })).toBe(false)
+  })
+})
+
+describe("geometry kernel workspace previews", () => {
+  it("uses the live geometry preview for geometry-kernel workspaces", () => {
+    const context = {
+      workspaceId: "ws_geometry-kernel",
+      versionDir: "/data/workspaces/ws_geometry-kernel/versions/v0001",
+    }
+
+    expect(isGeometryKernelWorkspace(context)).toBe(true)
+    expect(getDefaultWorkspacePreviewGlbPath(context)).toBe("01_geometry/live_preview.glb")
+  })
+
+  it("keeps the thermal geometry preview for thermal workspaces", () => {
+    expect(getDefaultWorkspacePreviewGlbPath({ workspaceId: "ws_thermal" })).toBe("01_cad/geometry_after.glb")
+  })
+
+  it("does not assign a default model preview for unrelated workspaces", () => {
+    expect(getDefaultWorkspacePreviewGlbPath({ workspaceId: "ws_lbk" })).toBeNull()
   })
 })

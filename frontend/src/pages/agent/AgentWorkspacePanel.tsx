@@ -8,8 +8,9 @@ import MagicRings from '../../components/MagicRings'
 import { BomStagePanel } from '../workspace/BomStagePanel'
 import { CatchSupportingTableEditor } from '../workspace/CatchSupportingTableEditor'
 import { CurrentWorkspaceCard } from '../workspace/CurrentWorkspaceCard'
+import { GeometryKernelPanel } from '../workspace/GeometryKernelPanel'
 import { GncDashboardPanel } from '../workspace/GncDashboardPanel'
-import { getWorkspaceDisplayName, usesCatchSupportingTable } from '../workspace/workspaceVersion'
+import { getWorkspaceDisplayName, isGeometryKernelWorkspace, usesCatchSupportingTable } from '../workspace/workspaceVersion'
 import { ComplianceCheckInputConfigEditor } from './ComplianceCheckInputConfigEditor'
 import type { AgentToolView, AgentWorkspaceView, WorkspaceFilePreview } from './types'
 import { AgentFilesView } from './files/AgentFilesView'
@@ -120,6 +121,7 @@ export function AgentWorkspacePanel({
   const [thermalConfigTab, setThermalConfigTab] = useState<'catch-table' | 'execution-flow'>('catch-table')
   const [gncConfigTab, setGncConfigTab] = useState<'files' | 'flow'>('files')
   const simulationLoad = useLoadSimulationGuiData(apiBase, activeContext)
+  const showGeometryKernelPanel = activeView === 'model' && showModelPreview && activeContext.versionDir && isGeometryKernelWorkspace(activeContext)
   const showCatchSupportingTable = activeView === 'bom' && !showComplianceCheckConfig && !showGncConfig && usesCatchSupportingTable(activeContext)
   const panelClassName = [
     'agent-workspace-panel',
@@ -306,6 +308,17 @@ export function AgentWorkspacePanel({
               {thermalConfigTab === 'catch-table' ? thermalConfigContent : executionFlowContent}
             </div>
           </div>
+        ) : showGeometryKernelPanel ? (
+          <GeometryKernelPanel
+            activeContext={activeContext}
+            apiBase={apiBase}
+            className="is-agent-panel"
+            onOpenViewer={() => {
+              if (viewerHref && typeof window !== 'undefined') window.open(viewerHref, '_blank', 'noopener,noreferrer')
+            }}
+            onRefreshWorkspaceViews={refreshWorkspaceViews}
+            viewerHref={viewerHref}
+          />
         ) : activeView === 'model' && showModelPreview ? (
           activeContext.versionDir ? (
             <iframe className="agent-embed-frame" title="结果预览" src={viewerHref} />

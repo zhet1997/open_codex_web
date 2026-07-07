@@ -1,0 +1,2418 @@
+{
+  "schema_version": "geometry_kernel.face_region_example/0.2",
+  "units": "mm",
+  "coordinate_system": {
+    "axis_convention": "right_handed",
+    "prism_axis": "Z",
+    "surface_point_formula": "P(u,v)=origin_3d+u*u_axis_3d+v*v_axis_3d",
+    "surface_side_convention": {
+      "+N": "positive normal side of the surface frame",
+      "-N": "negative normal side of the surface frame"
+    }
+  },
+  "design_case": {
+    "id": "HEX_PRISM_SATELLITE_CASE_01",
+    "description": "Regular hexagonal prism satellite cabin. Hexagon side length is 1000 mm. Prism axis length is 1000 mm. A transverse partition at z=0, with normal aligned to +Z, divides the body into CABIN_A and CABIN_B.",
+    "counts": {
+      "physical_shell_panels": 8,
+      "physical_partition_panels": 1,
+      "physical_panels_total": 9,
+      "shell_face_regions_after_partition": 14,
+      "installable_face_regions_including_partition_sides": 16
+    }
+  },
+  "primitives": {
+    "HEX_PRISM_BODY": {
+      "id": "HEX_PRISM_BODY",
+      "type": "regular_hex_prism",
+      "parameters": {
+        "hexagon_side_length_mm": 1000.0,
+        "circumradius_mm": 1000.0,
+        "axis": "Z",
+        "axis_length_mm": 1000.0,
+        "center_3d": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "z_range_mm": [
+          -500.0,
+          500.0
+        ]
+      }
+    }
+  },
+  "partitions": {
+    "PARTITION_Z0": {
+      "id": "PARTITION_Z0",
+      "type": "plane_split",
+      "surface_id": "SURF_PARTITION_Z0",
+      "plane": {
+        "origin_3d": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "normal_3d": [
+          0.0,
+          0.0,
+          1.0
+        ]
+      },
+      "split_rule": {
+        "negative_side_cabin": "CABIN_A",
+        "positive_side_cabin": "CABIN_B"
+      }
+    }
+  },
+  "cabins": {
+    "CABIN_A": {
+      "id": "CABIN_A",
+      "half_space": {
+        "partition_id": "PARTITION_Z0",
+        "side": "negative"
+      },
+      "z_range_mm": [
+        -500.0,
+        0.0
+      ]
+    },
+    "CABIN_B": {
+      "id": "CABIN_B",
+      "half_space": {
+        "partition_id": "PARTITION_Z0",
+        "side": "positive"
+      },
+      "z_range_mm": [
+        0.0,
+        500.0
+      ]
+    }
+  },
+  "surfaces": {
+    "SURF_SIDE_00": {
+      "id": "SURF_SIDE_00",
+      "type": "plane",
+      "frame": {
+        "origin_3d": [
+          1000.0,
+          0.0,
+          0.0
+        ],
+        "u_axis_3d": [
+          -0.5,
+          0.866025404,
+          0.0
+        ],
+        "v_axis_3d": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "normal_axis_3d": [
+          0.866025404,
+          0.5,
+          0.0
+        ]
+      },
+      "source": {
+        "kind": "regular_hex_prism_side",
+        "primitive_id": "HEX_PRISM_BODY",
+        "side_index": 0
+      },
+      "uv_domain_hint": {
+        "u_min_mm": 0.0,
+        "u_max_mm": 1000.0,
+        "v_min_mm": -500.0,
+        "v_max_mm": 500.0
+      }
+    },
+    "SURF_SIDE_01": {
+      "id": "SURF_SIDE_01",
+      "type": "plane",
+      "frame": {
+        "origin_3d": [
+          500.0,
+          866.025404,
+          0.0
+        ],
+        "u_axis_3d": [
+          -1.0,
+          0.0,
+          0.0
+        ],
+        "v_axis_3d": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "normal_axis_3d": [
+          0.0,
+          1.0,
+          0.0
+        ]
+      },
+      "source": {
+        "kind": "regular_hex_prism_side",
+        "primitive_id": "HEX_PRISM_BODY",
+        "side_index": 1
+      },
+      "uv_domain_hint": {
+        "u_min_mm": 0.0,
+        "u_max_mm": 1000.0,
+        "v_min_mm": -500.0,
+        "v_max_mm": 500.0
+      }
+    },
+    "SURF_SIDE_02": {
+      "id": "SURF_SIDE_02",
+      "type": "plane",
+      "frame": {
+        "origin_3d": [
+          -500.0,
+          866.025404,
+          0.0
+        ],
+        "u_axis_3d": [
+          -0.5,
+          -0.866025404,
+          0.0
+        ],
+        "v_axis_3d": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "normal_axis_3d": [
+          -0.866025404,
+          0.5,
+          0.0
+        ]
+      },
+      "source": {
+        "kind": "regular_hex_prism_side",
+        "primitive_id": "HEX_PRISM_BODY",
+        "side_index": 2
+      },
+      "uv_domain_hint": {
+        "u_min_mm": 0.0,
+        "u_max_mm": 1000.0,
+        "v_min_mm": -500.0,
+        "v_max_mm": 500.0
+      }
+    },
+    "SURF_SIDE_03": {
+      "id": "SURF_SIDE_03",
+      "type": "plane",
+      "frame": {
+        "origin_3d": [
+          -1000.0,
+          0.0,
+          0.0
+        ],
+        "u_axis_3d": [
+          0.5,
+          -0.866025404,
+          0.0
+        ],
+        "v_axis_3d": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "normal_axis_3d": [
+          -0.866025404,
+          -0.5,
+          0.0
+        ]
+      },
+      "source": {
+        "kind": "regular_hex_prism_side",
+        "primitive_id": "HEX_PRISM_BODY",
+        "side_index": 3
+      },
+      "uv_domain_hint": {
+        "u_min_mm": 0.0,
+        "u_max_mm": 1000.0,
+        "v_min_mm": -500.0,
+        "v_max_mm": 500.0
+      }
+    },
+    "SURF_SIDE_04": {
+      "id": "SURF_SIDE_04",
+      "type": "plane",
+      "frame": {
+        "origin_3d": [
+          -500.0,
+          -866.025404,
+          0.0
+        ],
+        "u_axis_3d": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "v_axis_3d": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "normal_axis_3d": [
+          0.0,
+          -1.0,
+          0.0
+        ]
+      },
+      "source": {
+        "kind": "regular_hex_prism_side",
+        "primitive_id": "HEX_PRISM_BODY",
+        "side_index": 4
+      },
+      "uv_domain_hint": {
+        "u_min_mm": 0.0,
+        "u_max_mm": 1000.0,
+        "v_min_mm": -500.0,
+        "v_max_mm": 500.0
+      }
+    },
+    "SURF_SIDE_05": {
+      "id": "SURF_SIDE_05",
+      "type": "plane",
+      "frame": {
+        "origin_3d": [
+          500.0,
+          -866.025404,
+          0.0
+        ],
+        "u_axis_3d": [
+          0.5,
+          0.866025404,
+          0.0
+        ],
+        "v_axis_3d": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "normal_axis_3d": [
+          0.866025404,
+          -0.5,
+          0.0
+        ]
+      },
+      "source": {
+        "kind": "regular_hex_prism_side",
+        "primitive_id": "HEX_PRISM_BODY",
+        "side_index": 5
+      },
+      "uv_domain_hint": {
+        "u_min_mm": 0.0,
+        "u_max_mm": 1000.0,
+        "v_min_mm": -500.0,
+        "v_max_mm": 500.0
+      }
+    },
+    "SURF_END_NEG_Z": {
+      "id": "SURF_END_NEG_Z",
+      "type": "plane",
+      "frame": {
+        "origin_3d": [
+          0.0,
+          0.0,
+          -500.0
+        ],
+        "u_axis_3d": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "v_axis_3d": [
+          0.0,
+          -1.0,
+          0.0
+        ],
+        "normal_axis_3d": [
+          0.0,
+          0.0,
+          -1.0
+        ]
+      },
+      "source": {
+        "kind": "regular_hex_prism_end",
+        "primitive_id": "HEX_PRISM_BODY",
+        "end": "negative_z"
+      }
+    },
+    "SURF_END_POS_Z": {
+      "id": "SURF_END_POS_Z",
+      "type": "plane",
+      "frame": {
+        "origin_3d": [
+          0.0,
+          0.0,
+          500.0
+        ],
+        "u_axis_3d": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "v_axis_3d": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "normal_axis_3d": [
+          0.0,
+          0.0,
+          1.0
+        ]
+      },
+      "source": {
+        "kind": "regular_hex_prism_end",
+        "primitive_id": "HEX_PRISM_BODY",
+        "end": "positive_z"
+      }
+    },
+    "SURF_PARTITION_Z0": {
+      "id": "SURF_PARTITION_Z0",
+      "type": "plane",
+      "frame": {
+        "origin_3d": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "u_axis_3d": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "v_axis_3d": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "normal_axis_3d": [
+          0.0,
+          0.0,
+          1.0
+        ]
+      },
+      "source": {
+        "kind": "partition_plane",
+        "partition_id": "PARTITION_Z0"
+      }
+    }
+  },
+  "boundaries": {
+    "B_SIDE_00_FULL": {
+      "id": "B_SIDE_00_FULL",
+      "surface_id": "SURF_SIDE_00",
+      "coordinate_space": "surface_uv",
+      "role": "physical_panel_full_boundary",
+      "outer_loop": {
+        "vertices": {
+          "A": {
+            "uv": [
+              0.0,
+              -500.0
+            ]
+          },
+          "B": {
+            "uv": [
+              1000.0,
+              -500.0
+            ]
+          },
+          "C": {
+            "uv": [
+              1000.0,
+              500.0
+            ]
+          },
+          "D": {
+            "uv": [
+              0.0,
+              500.0
+            ]
+          }
+        },
+        "edges": [
+          {
+            "id": "E_AB",
+            "from": "A",
+            "to": "B",
+            "curve": {
+              "type": "line"
+            }
+          },
+          {
+            "id": "E_BC",
+            "from": "B",
+            "to": "C",
+            "curve": {
+              "type": "line"
+            }
+          },
+          {
+            "id": "E_CD",
+            "from": "C",
+            "to": "D",
+            "curve": {
+              "type": "line"
+            }
+          },
+          {
+            "id": "E_DA",
+            "from": "D",
+            "to": "A",
+            "curve": {
+              "type": "line"
+            }
+          }
+        ],
+        "winding": "ccw"
+      },
+      "inner_loops": []
+    },
+    "B_SIDE_00_CABIN_A": {
+      "id": "B_SIDE_00_CABIN_A",
+      "surface_id": "SURF_SIDE_00",
+      "coordinate_space": "surface_uv",
+      "role": "face_region_boundary",
+      "outer_loop": {
+        "vertices": {
+          "A": {
+            "uv": [
+              0.0,
+              -500.0
+            ]
+          },
+          "B": {
+            "uv": [
+              1000.0,
+              -500.0
+            ]
+          },
+          "C": {
+            "uv": [
+              1000.0,
+              0.0
+            ]
+          },
+          "D": {
+            "uv": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "edges": [
+          {
+            "id": "E_AB",
+            "from": "A",
+            "to": "B",
+            "curve": {
+              "type": "line"
+            }
+          },
+          {
+            "id": "E_BC",
+            "from": "B",
+            "to": "C",
+            "curve": {
+              "type": "line"
+            }
+          },
+          {
+            "id": "E_CD",
+            "from": "C",
+            "to": "D",
+            "curve": {
+              "type": "line"
+            }
+          },
+          {
+            "id": "E_DA",
+            "from": "D",
+            "to": "A",
+            "curve": {
+              "type": "line"
+            }
+          }
+        ],
+        "winding": "ccw"
+      },
+      "inner_loops": []
+    },
+    "B_SIDE_00_CABIN_B": {
+      "id": "B_SIDE_00_CABIN_B",
+      "surface_id": "SURF_SIDE_00",
+      "coordinate_space": "surface_uv",
+      "role": "face_region_boundary",
+      "outer_loop": {
+        "vertices": {
+          "A": {
+            "uv": [
+              0.0,
+              0.0
+            ]
+          },
+          "B": {
+            "uv": [
+              1000.0,
+              0.0
+            ]
+          },
+          "C": {
+            "uv": [
+              1000.0,
+              500.0
+            ]
+          },
+          "D": {
+            "uv": [
+              0.0,
+              500.0
+            ]
+          }
+        },
+        "edges": [
+          {
+            "id": "E_AB",
+            "from": "A",
+            "to": "B",
+            "curve": {
+              "type": "line"
+            }
+          },
+          {
+            "id": "E_BC",
+            "from": "B",
+            "to": "C",
+            "curve": {
+              "type": "line"
+            }
+          },
+          {
+            "id": "E_CD",
+            "from": "C",
+            "to": "D",
+            "curve": {
+              "type": "line"
+            }
+          },
+          {
+            "id": "E_DA",
+            "from": "D",
+            "to": "A",
+            "curve": {
+              "type": "line"
+            }
+          }
+        ],
+        "winding": "ccw"
+      },
+      "inner_loops": []
+    },
+    "B_SIDE_01_FULL": {
+      "id": "B_SIDE_01_FULL",
+      "surface_id": "SURF_SIDE_01",
+      "coordinate_space": "surface_uv",
+      "role": "physical_panel_full_boundary",
+      "outer_loop": {
+        "vertices": {
+          "A": {
+            "uv": [
+              0.0,
+              -500.0
+            ]
+          },
+          "B": {
+            "uv": [
+              1000.0,
+              -500.0
+            ]
+          },
+          "C": {
+            "uv": [
+              1000.0,
+              500.0
+            ]
+          },
+          "D": {
+            "uv": [
+              0.0,
+              500.0
+            ]
+          }
+        },
+        "edges": [
+          {
+            "id": "E_AB",
+            "from": "A",
+            "to": "B",
+            "curve": {
+              "type": "line"
+            }
+          },
+          {
+            "id": "E_BC",
+            "from": "B",
+            "to": "C",
+            "curve": {
+              "type": "line"
+            }
+          },
+          {
+            "id": "E_CD",
+            "from": "C",
+            "to": "D",
+            "curve": {
+              "type": "line"
+            }
+          },
+          {
+            "id": "E_DA",
+            "from": "D",
+            "to": "A",
+            "curve": {
+              "type": "line"
+            }
+          }
+        ],
+        "winding": "ccw"
+      },
+      "inner_loops": []
+    },
+    "B_SIDE_01_CABIN_A": {
+      "id": "B_SIDE_01_CABIN_A",
+      "surface_id": "SURF_SIDE_01",
+      "coordinate_space": "surface_uv",
+      "role": "face_region_boundary",
+      "outer_loop": {
+        "vertices": {
+          "A": {
+            "uv": [
+              0.0,
+              -500.0
+            ]
+          },
+          "B": {
+            "uv": [
+              1000.0,
+              -500.0
+            ]
+          },
+          "C": {
+            "uv": [
+              1000.0,
+              0.0
+            ]
+          },
+          "D": {
+            "uv": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "edges": [
+          {
+            "id": "E_AB",
+            "from": "A",
+            "to": "B",
+            "curve": {
+              "type": "line"
+            }
+          },
+          {
+            "id": "E_BC",
+            "from": "B",
+            "to": "C",
+            "curve": {
+              "type": "line"
+            }
+          },
+          {
+            "id": "E_CD",
+            "from": "C",
+            "to": "D",
+            "curve": {
+              "type": "line"
+            }
+          },
+          {
+            "id": "E_DA",
+            "from": "D",
+            "to": "A",
+            "curve": {
+              "type": "line"
+            }
+          }
+        ],
+        "winding": "ccw"
+      },
+      "inner_loops": []
+    },
+    "B_SIDE_01_CABIN_B": {
+      "id": "B_SIDE_01_CABIN_B",
+      "surface_id": "SURF_SIDE_01",
+      "coordinate_space": "surface_uv",
+      "role": "face_region_boundary",
+      "outer_loop": {
+        "vertices": {
+          "A": {
+            "uv": [
+              0.0,
+              0.0
+            ]
+          },
+          "B": {
+            "uv": [
+              1000.0,
+              0.0
+            ]
+          },
+          "C": {
+            "uv": [
+              1000.0,
+              500.0
+            ]
+          },
+          "D": {
+            "uv": [
+              0.0,
+              500.0
+            ]
+          }
+        },
+        "edges": [
+          {
+            "id": "E_AB",
+            "from": "A",
+            "to": "B",
+            "curve": {
+              "type": "line"
+            }
+          },
+          {
+            "id": "E_BC",
+            "from": "B",
+            "to": "C",
+            "curve": {
+              "type": "line"
+            }
+          },
+          {
+            "id": "E_CD",
+            "from": "C",
+            "to": "D",
+            "curve": {
+              "type": "line"
+            }
+          },
+          {
+            "id": "E_DA",
+            "from": "D",
+            "to": "A",
+            "curve": {
+              "type": "line"
+            }
+          }
+        ],
+        "winding": "ccw"
+      },
+      "inner_loops": []
+    },
+    "B_SIDE_02_FULL": {
+      "id": "B_SIDE_02_FULL",
+      "surface_id": "SURF_SIDE_02",
+      "coordinate_space": "surface_uv",
+      "role": "physical_panel_full_boundary",
+      "outer_loop": {
+        "vertices": {
+          "A": {
+            "uv": [
+              0.0,
+              -500.0
+            ]
+          },
+          "B": {
+            "uv": [
+              1000.0,
+              -500.0
+            ]
+          },
+          "C": {
+            "uv": [
+              1000.0,
+              500.0
+            ]
+          },
+          "D": {
+            "uv": [
+              0.0,
+              500.0
+            ]
+          }
+        },
+        "edges": [
+          {
+            "id": "E_AB",
+            "from": "A",
+            "to": "B",
+            "curve": {
+              "type": "line"
+            }
+          },
+          {
+            "id": "E_BC",
+            "from": "B",
+            "to": "C",
+            "curve": {
+              "type": "line"
+            }
+          },
+          {
+            "id": "E_CD",
+            "from": "C",
+            "to": "D",
+            "curve": {
+              "type": "line"
+            }
+          },
+          {
+            "id": "E_DA",
+            "from": "D",
+            "to": "A",
+            "curve": {
+              "type": "line"
+            }
+          }
+        ],
+        "winding": "ccw"
+      },
+      "inner_loops": []
+    },
+    "B_SIDE_02_CABIN_A": {
+      "id": "B_SIDE_02_CABIN_A",
+      "surface_id": "SURF_SIDE_02",
+      "coordinate_space": "surface_uv",
+      "role": "face_region_boundary",
+      "outer_loop": {
+        "vertices": {
+          "A": {
+            "uv": [
+              0.0,
+              -500.0
+            ]
+          },
+          "B": {
+            "uv": [
+              1000.0,
+              -500.0
+            ]
+          },
+          "C": {
+            "uv": [
+              1000.0,
+              0.0
+            ]
+          },
+          "D": {
+            "uv": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "edges": [
+          {
+            "id": "E_AB",
+            "from": "A",
+            "to": "B",
+            "curve": {
+              "type": "line"
+            }
+          },
+          {
+            "id": "E_BC",
+            "from": "B",
+            "to": "C",
+            "curve": {
+              "type": "line"
+            }
+          },
+          {
+            "id": "E_CD",
+            "from": "C",
+            "to": "D",
+            "curve": {
+              "type": "line"
+            }
+          },
+          {
+            "id": "E_DA",
+            "from": "D",
+            "to": "A",
+            "curve": {
+              "type": "line"
+            }
+          }
+        ],
+        "winding": "ccw"
+      },
+      "inner_loops": []
+    },
+    "B_SIDE_02_CABIN_B": {
+      "id": "B_SIDE_02_CABIN_B",
+      "surface_id": "SURF_SIDE_02",
+      "coordinate_space": "surface_uv",
+      "role": "face_region_boundary",
+      "outer_loop": {
+        "vertices": {
+          "A": {
+            "uv": [
+              0.0,
+              0.0
+            ]
+          },
+          "B": {
+            "uv": [
+              1000.0,
+              0.0
+            ]
+          },
+          "C": {
+            "uv": [
+              1000.0,
+              500.0
+            ]
+          },
+          "D": {
+            "uv": [
+              0.0,
+              500.0
+            ]
+          }
+        },
+        "edges": [
+          {
+            "id": "E_AB",
+            "from": "A",
+            "to": "B",
+            "curve": {
+              "type": "line"
+            }
+          },
+          {
+            "id": "E_BC",
+            "from": "B",
+            "to": "C",
+            "curve": {
+              "type": "line"
+            }
+          },
+          {
+            "id": "E_CD",
+            "from": "C",
+            "to": "D",
+            "curve": {
+              "type": "line"
+            }
+          },
+          {
+            "id": "E_DA",
+            "from": "D",
+            "to": "A",
+            "curve": {
+              "type": "line"
+            }
+          }
+        ],
+        "winding": "ccw"
+      },
+      "inner_loops": []
+    },
+    "B_SIDE_03_FULL": {
+      "id": "B_SIDE_03_FULL",
+      "surface_id": "SURF_SIDE_03",
+      "coordinate_space": "surface_uv",
+      "role": "physical_panel_full_boundary",
+      "outer_loop": {
+        "vertices": {
+          "A": {
+            "uv": [
+              0.0,
+              -500.0
+            ]
+          },
+          "B": {
+            "uv": [
+              1000.0,
+              -500.0
+            ]
+          },
+          "C": {
+            "uv": [
+              1000.0,
+              500.0
+            ]
+          },
+          "D": {
+            "uv": [
+              0.0,
+              500.0
+            ]
+          }
+        },
+        "edges": [
+          {
+            "id": "E_AB",
+            "from": "A",
+            "to": "B",
+            "curve": {
+              "type": "line"
+            }
+          },
+          {
+            "id": "E_BC",
+            "from": "B",
+            "to": "C",
+            "curve": {
+              "type": "line"
+            }
+          },
+          {
+            "id": "E_CD",
+            "from": "C",
+            "to": "D",
+            "curve": {
+              "type": "line"
+            }
+          },
+          {
+            "id": "E_DA",
+            "from": "D",
+            "to": "A",
+            "curve": {
+              "type": "line"
+            }
+          }
+        ],
+        "winding": "ccw"
+      },
+      "inner_loops": []
+    },
+    "B_SIDE_03_CABIN_A": {
+      "id": "B_SIDE_03_CABIN_A",
+      "surface_id": "SURF_SIDE_03",
+      "coordinate_space": "surface_uv",
+      "role": "face_region_boundary",
+      "outer_loop": {
+        "vertices": {
+          "A": {
+            "uv": [
+              0.0,
+              -500.0
+            ]
+          },
+          "B": {
+            "uv": [
+              1000.0,
+              -500.0
+            ]
+          },
+          "C": {
+            "uv": [
+              1000.0,
+              0.0
+            ]
+          },
+          "D": {
+            "uv": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "edges": [
+          {
+            "id": "E_AB",
+            "from": "A",
+            "to": "B",
+            "curve": {
+              "type": "line"
+            }
+          },
+          {
+            "id": "E_BC",
+            "from": "B",
+            "to": "C",
+            "curve": {
+              "type": "line"
+            }
+          },
+          {
+            "id": "E_CD",
+            "from": "C",
+            "to": "D",
+            "curve": {
+              "type": "line"
+            }
+          },
+          {
+            "id": "E_DA",
+            "from": "D",
+            "to": "A",
+            "curve": {
+              "type": "line"
+            }
+          }
+        ],
+        "winding": "ccw"
+      },
+      "inner_loops": []
+    },
+    "B_SIDE_03_CABIN_B": {
+      "id": "B_SIDE_03_CABIN_B",
+      "surface_id": "SURF_SIDE_03",
+      "coordinate_space": "surface_uv",
+      "role": "face_region_boundary",
+      "outer_loop": {
+        "vertices": {
+          "A": {
+            "uv": [
+              0.0,
+              0.0
+            ]
+          },
+          "B": {
+            "uv": [
+              1000.0,
+              0.0
+            ]
+          },
+          "C": {
+            "uv": [
+              1000.0,
+              500.0
+            ]
+          },
+          "D": {
+            "uv": [
+              0.0,
+              500.0
+            ]
+          }
+        },
+        "edges": [
+          {
+            "id": "E_AB",
+            "from": "A",
+            "to": "B",
+            "curve": {
+              "type": "line"
+            }
+          },
+          {
+            "id": "E_BC",
+            "from": "B",
+            "to": "C",
+            "curve": {
+              "type": "line"
+            }
+          },
+          {
+            "id": "E_CD",
+            "from": "C",
+            "to": "D",
+            "curve": {
+              "type": "line"
+            }
+          },
+          {
+            "id": "E_DA",
+            "from": "D",
+            "to": "A",
+            "curve": {
+              "type": "line"
+            }
+          }
+        ],
+        "winding": "ccw"
+      },
+      "inner_loops": []
+    },
+    "B_SIDE_04_FULL": {
+      "id": "B_SIDE_04_FULL",
+      "surface_id": "SURF_SIDE_04",
+      "coordinate_space": "surface_uv",
+      "role": "physical_panel_full_boundary",
+      "outer_loop": {
+        "vertices": {
+          "A": {
+            "uv": [
+              0.0,
+              -500.0
+            ]
+          },
+          "B": {
+            "uv": [
+              1000.0,
+              -500.0
+            ]
+          },
+          "C": {
+            "uv": [
+              1000.0,
+              500.0
+            ]
+          },
+          "D": {
+            "uv": [
+              0.0,
+              500.0
+            ]
+          }
+        },
+        "edges": [
+          {
+            "id": "E_AB",
+            "from": "A",
+            "to": "B",
+            "curve": {
+              "type": "line"
+            }
+          },
+          {
+            "id": "E_BC",
+            "from": "B",
+            "to": "C",
+            "curve": {
+              "type": "line"
+            }
+          },
+          {
+            "id": "E_CD",
+            "from": "C",
+            "to": "D",
+            "curve": {
+              "type": "line"
+            }
+          },
+          {
+            "id": "E_DA",
+            "from": "D",
+            "to": "A",
+            "curve": {
+              "type": "line"
+            }
+          }
+        ],
+        "winding": "ccw"
+      },
+      "inner_loops": []
+    },
+    "B_SIDE_04_CABIN_A": {
+      "id": "B_SIDE_04_CABIN_A",
+      "surface_id": "SURF_SIDE_04",
+      "coordinate_space": "surface_uv",
+      "role": "face_region_boundary",
+      "outer_loop": {
+        "vertices": {
+          "A": {
+            "uv": [
+              0.0,
+              -500.0
+            ]
+          },
+          "B": {
+            "uv": [
+              1000.0,
+              -500.0
+            ]
+          },
+          "C": {
+            "uv": [
+              1000.0,
+              0.0
+            ]
+          },
+          "D": {
+            "uv": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "edges": [
+          {
+            "id": "E_AB",
+            "from": "A",
+            "to": "B",
+            "curve": {
+              "type": "line"
+            }
+          },
+          {
+            "id": "E_BC",
+            "from": "B",
+            "to": "C",
+            "curve": {
+              "type": "line"
+            }
+          },
+          {
+            "id": "E_CD",
+            "from": "C",
+            "to": "D",
+            "curve": {
+              "type": "line"
+            }
+          },
+          {
+            "id": "E_DA",
+            "from": "D",
+            "to": "A",
+            "curve": {
+              "type": "line"
+            }
+          }
+        ],
+        "winding": "ccw"
+      },
+      "inner_loops": []
+    },
+    "B_SIDE_04_CABIN_B": {
+      "id": "B_SIDE_04_CABIN_B",
+      "surface_id": "SURF_SIDE_04",
+      "coordinate_space": "surface_uv",
+      "role": "face_region_boundary",
+      "outer_loop": {
+        "vertices": {
+          "A": {
+            "uv": [
+              0.0,
+              0.0
+            ]
+          },
+          "B": {
+            "uv": [
+              1000.0,
+              0.0
+            ]
+          },
+          "C": {
+            "uv": [
+              1000.0,
+              500.0
+            ]
+          },
+          "D": {
+            "uv": [
+              0.0,
+              500.0
+            ]
+          }
+        },
+        "edges": [
+          {
+            "id": "E_AB",
+            "from": "A",
+            "to": "B",
+            "curve": {
+              "type": "line"
+            }
+          },
+          {
+            "id": "E_BC",
+            "from": "B",
+            "to": "C",
+            "curve": {
+              "type": "line"
+            }
+          },
+          {
+            "id": "E_CD",
+            "from": "C",
+            "to": "D",
+            "curve": {
+              "type": "line"
+            }
+          },
+          {
+            "id": "E_DA",
+            "from": "D",
+            "to": "A",
+            "curve": {
+              "type": "line"
+            }
+          }
+        ],
+        "winding": "ccw"
+      },
+      "inner_loops": []
+    },
+    "B_SIDE_05_FULL": {
+      "id": "B_SIDE_05_FULL",
+      "surface_id": "SURF_SIDE_05",
+      "coordinate_space": "surface_uv",
+      "role": "physical_panel_full_boundary",
+      "outer_loop": {
+        "vertices": {
+          "A": {
+            "uv": [
+              0.0,
+              -500.0
+            ]
+          },
+          "B": {
+            "uv": [
+              1000.0,
+              -500.0
+            ]
+          },
+          "C": {
+            "uv": [
+              1000.0,
+              500.0
+            ]
+          },
+          "D": {
+            "uv": [
+              0.0,
+              500.0
+            ]
+          }
+        },
+        "edges": [
+          {
+            "id": "E_AB",
+            "from": "A",
+            "to": "B",
+            "curve": {
+              "type": "line"
+            }
+          },
+          {
+            "id": "E_BC",
+            "from": "B",
+            "to": "C",
+            "curve": {
+              "type": "line"
+            }
+          },
+          {
+            "id": "E_CD",
+            "from": "C",
+            "to": "D",
+            "curve": {
+              "type": "line"
+            }
+          },
+          {
+            "id": "E_DA",
+            "from": "D",
+            "to": "A",
+            "curve": {
+              "type": "line"
+            }
+          }
+        ],
+        "winding": "ccw"
+      },
+      "inner_loops": []
+    },
+    "B_SIDE_05_CABIN_A": {
+      "id": "B_SIDE_05_CABIN_A",
+      "surface_id": "SURF_SIDE_05",
+      "coordinate_space": "surface_uv",
+      "role": "face_region_boundary",
+      "outer_loop": {
+        "vertices": {
+          "A": {
+            "uv": [
+              0.0,
+              -500.0
+            ]
+          },
+          "B": {
+            "uv": [
+              1000.0,
+              -500.0
+            ]
+          },
+          "C": {
+            "uv": [
+              1000.0,
+              0.0
+            ]
+          },
+          "D": {
+            "uv": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "edges": [
+          {
+            "id": "E_AB",
+            "from": "A",
+            "to": "B",
+            "curve": {
+              "type": "line"
+            }
+          },
+          {
+            "id": "E_BC",
+            "from": "B",
+            "to": "C",
+            "curve": {
+              "type": "line"
+            }
+          },
+          {
+            "id": "E_CD",
+            "from": "C",
+            "to": "D",
+            "curve": {
+              "type": "line"
+            }
+          },
+          {
+            "id": "E_DA",
+            "from": "D",
+            "to": "A",
+            "curve": {
+              "type": "line"
+            }
+          }
+        ],
+        "winding": "ccw"
+      },
+      "inner_loops": []
+    },
+    "B_SIDE_05_CABIN_B": {
+      "id": "B_SIDE_05_CABIN_B",
+      "surface_id": "SURF_SIDE_05",
+      "coordinate_space": "surface_uv",
+      "role": "face_region_boundary",
+      "outer_loop": {
+        "vertices": {
+          "A": {
+            "uv": [
+              0.0,
+              0.0
+            ]
+          },
+          "B": {
+            "uv": [
+              1000.0,
+              0.0
+            ]
+          },
+          "C": {
+            "uv": [
+              1000.0,
+              500.0
+            ]
+          },
+          "D": {
+            "uv": [
+              0.0,
+              500.0
+            ]
+          }
+        },
+        "edges": [
+          {
+            "id": "E_AB",
+            "from": "A",
+            "to": "B",
+            "curve": {
+              "type": "line"
+            }
+          },
+          {
+            "id": "E_BC",
+            "from": "B",
+            "to": "C",
+            "curve": {
+              "type": "line"
+            }
+          },
+          {
+            "id": "E_CD",
+            "from": "C",
+            "to": "D",
+            "curve": {
+              "type": "line"
+            }
+          },
+          {
+            "id": "E_DA",
+            "from": "D",
+            "to": "A",
+            "curve": {
+              "type": "line"
+            }
+          }
+        ],
+        "winding": "ccw"
+      },
+      "inner_loops": []
+    },
+    "B_END_NEG_Z_FULL": {
+      "id": "B_END_NEG_Z_FULL",
+      "surface_id": "SURF_END_NEG_Z",
+      "coordinate_space": "surface_uv",
+      "role": "physical_panel_full_boundary",
+      "outer_loop": {
+        "vertices": {
+          "V0": {
+            "uv": [
+              1000.0,
+              -0.0
+            ]
+          },
+          "V1": {
+            "uv": [
+              500.0,
+              -866.025404
+            ]
+          },
+          "V2": {
+            "uv": [
+              -500.0,
+              -866.025404
+            ]
+          },
+          "V3": {
+            "uv": [
+              -1000.0,
+              -0.0
+            ]
+          },
+          "V4": {
+            "uv": [
+              -500.0,
+              866.025404
+            ]
+          },
+          "V5": {
+            "uv": [
+              500.0,
+              866.025404
+            ]
+          }
+        },
+        "edges": [
+          {
+            "id": "E_V0_V1",
+            "from": "V0",
+            "to": "V1",
+            "curve": {
+              "type": "line"
+            }
+          },
+          {
+            "id": "E_V1_V2",
+            "from": "V1",
+            "to": "V2",
+            "curve": {
+              "type": "line"
+            }
+          },
+          {
+            "id": "E_V2_V3",
+            "from": "V2",
+            "to": "V3",
+            "curve": {
+              "type": "line"
+            }
+          },
+          {
+            "id": "E_V3_V4",
+            "from": "V3",
+            "to": "V4",
+            "curve": {
+              "type": "line"
+            }
+          },
+          {
+            "id": "E_V4_V5",
+            "from": "V4",
+            "to": "V5",
+            "curve": {
+              "type": "line"
+            }
+          },
+          {
+            "id": "E_V5_V0",
+            "from": "V5",
+            "to": "V0",
+            "curve": {
+              "type": "line"
+            }
+          }
+        ],
+        "winding": "ccw"
+      },
+      "inner_loops": []
+    },
+    "B_END_POS_Z_FULL": {
+      "id": "B_END_POS_Z_FULL",
+      "surface_id": "SURF_END_POS_Z",
+      "coordinate_space": "surface_uv",
+      "role": "physical_panel_full_boundary",
+      "outer_loop": {
+        "vertices": {
+          "V0": {
+            "uv": [
+              1000.0,
+              0.0
+            ]
+          },
+          "V1": {
+            "uv": [
+              500.0,
+              866.025404
+            ]
+          },
+          "V2": {
+            "uv": [
+              -500.0,
+              866.025404
+            ]
+          },
+          "V3": {
+            "uv": [
+              -1000.0,
+              0.0
+            ]
+          },
+          "V4": {
+            "uv": [
+              -500.0,
+              -866.025404
+            ]
+          },
+          "V5": {
+            "uv": [
+              500.0,
+              -866.025404
+            ]
+          }
+        },
+        "edges": [
+          {
+            "id": "E_V0_V1",
+            "from": "V0",
+            "to": "V1",
+            "curve": {
+              "type": "line"
+            }
+          },
+          {
+            "id": "E_V1_V2",
+            "from": "V1",
+            "to": "V2",
+            "curve": {
+              "type": "line"
+            }
+          },
+          {
+            "id": "E_V2_V3",
+            "from": "V2",
+            "to": "V3",
+            "curve": {
+              "type": "line"
+            }
+          },
+          {
+            "id": "E_V3_V4",
+            "from": "V3",
+            "to": "V4",
+            "curve": {
+              "type": "line"
+            }
+          },
+          {
+            "id": "E_V4_V5",
+            "from": "V4",
+            "to": "V5",
+            "curve": {
+              "type": "line"
+            }
+          },
+          {
+            "id": "E_V5_V0",
+            "from": "V5",
+            "to": "V0",
+            "curve": {
+              "type": "line"
+            }
+          }
+        ],
+        "winding": "ccw"
+      },
+      "inner_loops": []
+    },
+    "B_PARTITION_Z0_FULL": {
+      "id": "B_PARTITION_Z0_FULL",
+      "surface_id": "SURF_PARTITION_Z0",
+      "coordinate_space": "surface_uv",
+      "role": "physical_panel_full_boundary",
+      "outer_loop": {
+        "vertices": {
+          "V0": {
+            "uv": [
+              1000.0,
+              0.0
+            ]
+          },
+          "V1": {
+            "uv": [
+              500.0,
+              866.025404
+            ]
+          },
+          "V2": {
+            "uv": [
+              -500.0,
+              866.025404
+            ]
+          },
+          "V3": {
+            "uv": [
+              -1000.0,
+              0.0
+            ]
+          },
+          "V4": {
+            "uv": [
+              -500.0,
+              -866.025404
+            ]
+          },
+          "V5": {
+            "uv": [
+              500.0,
+              -866.025404
+            ]
+          }
+        },
+        "edges": [
+          {
+            "id": "E_V0_V1",
+            "from": "V0",
+            "to": "V1",
+            "curve": {
+              "type": "line"
+            }
+          },
+          {
+            "id": "E_V1_V2",
+            "from": "V1",
+            "to": "V2",
+            "curve": {
+              "type": "line"
+            }
+          },
+          {
+            "id": "E_V2_V3",
+            "from": "V2",
+            "to": "V3",
+            "curve": {
+              "type": "line"
+            }
+          },
+          {
+            "id": "E_V3_V4",
+            "from": "V3",
+            "to": "V4",
+            "curve": {
+              "type": "line"
+            }
+          },
+          {
+            "id": "E_V4_V5",
+            "from": "V4",
+            "to": "V5",
+            "curve": {
+              "type": "line"
+            }
+          },
+          {
+            "id": "E_V5_V0",
+            "from": "V5",
+            "to": "V0",
+            "curve": {
+              "type": "line"
+            }
+          }
+        ],
+        "winding": "ccw"
+      },
+      "inner_loops": []
+    },
+    "B_EXAMPLE_CIRCULAR_LOOP_TWO_ARCS": {
+      "id": "B_EXAMPLE_CIRCULAR_LOOP_TWO_ARCS",
+      "surface_id": "SURF_PARTITION_Z0",
+      "coordinate_space": "surface_uv",
+      "role": "example_circular_boundary_not_used_by_default",
+      "outer_loop": {
+        "vertices": {
+          "A": {
+            "uv": [
+              100.0,
+              0.0
+            ]
+          },
+          "B": {
+            "uv": [
+              -100.0,
+              0.0
+            ]
+          }
+        },
+        "edges": [
+          {
+            "id": "E_A_B_ARC_CCW_180",
+            "from": "A",
+            "to": "B",
+            "curve": {
+              "type": "arc",
+              "center_uv": [
+                0.0,
+                0.0
+              ],
+              "radius_mm": 100.0,
+              "direction": "ccw",
+              "sweep_deg": 180.0
+            }
+          },
+          {
+            "id": "E_B_A_ARC_CCW_180",
+            "from": "B",
+            "to": "A",
+            "curve": {
+              "type": "arc",
+              "center_uv": [
+                0.0,
+                0.0
+              ],
+              "radius_mm": 100.0,
+              "direction": "ccw",
+              "sweep_deg": 180.0
+            }
+          }
+        ],
+        "winding": "ccw"
+      },
+      "inner_loops": []
+    }
+  },
+  "panels": {
+    "PANEL_SIDE_00": {
+      "id": "PANEL_SIDE_00",
+      "panel_type": "flat",
+      "role": "outer_shell_side_panel",
+      "surface_id": "SURF_SIDE_00",
+      "boundary_id": "B_SIDE_00_FULL",
+      "material_id": "AL_7075_T6",
+      "thickness": {
+        "value_mm": 12.0,
+        "mode": "symmetric"
+      },
+      "solidization": {
+        "method": "surface_uv_loop_extrusion",
+        "scope": "panel",
+        "split_face_regions_do_not_split_solid": true
+      }
+    },
+    "PANEL_SIDE_01": {
+      "id": "PANEL_SIDE_01",
+      "panel_type": "flat",
+      "role": "outer_shell_side_panel",
+      "surface_id": "SURF_SIDE_01",
+      "boundary_id": "B_SIDE_01_FULL",
+      "material_id": "AL_7075_T6",
+      "thickness": {
+        "value_mm": 12.0,
+        "mode": "symmetric"
+      },
+      "solidization": {
+        "method": "surface_uv_loop_extrusion",
+        "scope": "panel",
+        "split_face_regions_do_not_split_solid": true
+      }
+    },
+    "PANEL_SIDE_02": {
+      "id": "PANEL_SIDE_02",
+      "panel_type": "flat",
+      "role": "outer_shell_side_panel",
+      "surface_id": "SURF_SIDE_02",
+      "boundary_id": "B_SIDE_02_FULL",
+      "material_id": "AL_7075_T6",
+      "thickness": {
+        "value_mm": 12.0,
+        "mode": "symmetric"
+      },
+      "solidization": {
+        "method": "surface_uv_loop_extrusion",
+        "scope": "panel",
+        "split_face_regions_do_not_split_solid": true
+      }
+    },
+    "PANEL_SIDE_03": {
+      "id": "PANEL_SIDE_03",
+      "panel_type": "flat",
+      "role": "outer_shell_side_panel",
+      "surface_id": "SURF_SIDE_03",
+      "boundary_id": "B_SIDE_03_FULL",
+      "material_id": "AL_7075_T6",
+      "thickness": {
+        "value_mm": 12.0,
+        "mode": "symmetric"
+      },
+      "solidization": {
+        "method": "surface_uv_loop_extrusion",
+        "scope": "panel",
+        "split_face_regions_do_not_split_solid": true
+      }
+    },
+    "PANEL_SIDE_04": {
+      "id": "PANEL_SIDE_04",
+      "panel_type": "flat",
+      "role": "outer_shell_side_panel",
+      "surface_id": "SURF_SIDE_04",
+      "boundary_id": "B_SIDE_04_FULL",
+      "material_id": "AL_7075_T6",
+      "thickness": {
+        "value_mm": 12.0,
+        "mode": "symmetric"
+      },
+      "solidization": {
+        "method": "surface_uv_loop_extrusion",
+        "scope": "panel",
+        "split_face_regions_do_not_split_solid": true
+      }
+    },
+    "PANEL_SIDE_05": {
+      "id": "PANEL_SIDE_05",
+      "panel_type": "flat",
+      "role": "outer_shell_side_panel",
+      "surface_id": "SURF_SIDE_05",
+      "boundary_id": "B_SIDE_05_FULL",
+      "material_id": "AL_7075_T6",
+      "thickness": {
+        "value_mm": 12.0,
+        "mode": "symmetric"
+      },
+      "solidization": {
+        "method": "surface_uv_loop_extrusion",
+        "scope": "panel",
+        "split_face_regions_do_not_split_solid": true
+      }
+    },
+    "PANEL_END_NEG_Z": {
+      "id": "PANEL_END_NEG_Z",
+      "panel_type": "flat",
+      "role": "outer_shell_end_panel",
+      "surface_id": "SURF_END_NEG_Z",
+      "boundary_id": "B_END_NEG_Z_FULL",
+      "material_id": "AL_7075_T6",
+      "thickness": {
+        "value_mm": 12.0,
+        "mode": "symmetric"
+      },
+      "solidization": {
+        "method": "surface_uv_loop_extrusion",
+        "scope": "panel"
+      }
+    },
+    "PANEL_END_POS_Z": {
+      "id": "PANEL_END_POS_Z",
+      "panel_type": "flat",
+      "role": "outer_shell_end_panel",
+      "surface_id": "SURF_END_POS_Z",
+      "boundary_id": "B_END_POS_Z_FULL",
+      "material_id": "AL_7075_T6",
+      "thickness": {
+        "value_mm": 12.0,
+        "mode": "symmetric"
+      },
+      "solidization": {
+        "method": "surface_uv_loop_extrusion",
+        "scope": "panel"
+      }
+    },
+    "PANEL_PARTITION_Z0": {
+      "id": "PANEL_PARTITION_Z0",
+      "panel_type": "flat",
+      "role": "internal_partition_panel",
+      "surface_id": "SURF_PARTITION_Z0",
+      "boundary_id": "B_PARTITION_Z0_FULL",
+      "material_id": "AL_7075_T6",
+      "thickness": {
+        "value_mm": 10.0,
+        "mode": "symmetric"
+      },
+      "solidization": {
+        "method": "surface_uv_loop_extrusion",
+        "scope": "panel"
+      }
+    }
+  },
+  "face_regions": {
+    "FR_CABIN_A_SIDE_00_INNER": {
+      "id": "FR_CABIN_A_SIDE_00_INNER",
+      "surface_id": "SURF_SIDE_00",
+      "panel_id": "PANEL_SIDE_00",
+      "boundary_id": "B_SIDE_00_CABIN_A",
+      "cabin_id": "CABIN_A",
+      "surface_side": "-N",
+      "side_role": "inner",
+      "mountable": true,
+      "derived_from": {
+        "partition_id": "PARTITION_Z0",
+        "operation": "split_side_panel_by_z_mid"
+      }
+    },
+    "FR_CABIN_B_SIDE_00_INNER": {
+      "id": "FR_CABIN_B_SIDE_00_INNER",
+      "surface_id": "SURF_SIDE_00",
+      "panel_id": "PANEL_SIDE_00",
+      "boundary_id": "B_SIDE_00_CABIN_B",
+      "cabin_id": "CABIN_B",
+      "surface_side": "-N",
+      "side_role": "inner",
+      "mountable": true,
+      "derived_from": {
+        "partition_id": "PARTITION_Z0",
+        "operation": "split_side_panel_by_z_mid"
+      }
+    },
+    "FR_CABIN_A_SIDE_01_INNER": {
+      "id": "FR_CABIN_A_SIDE_01_INNER",
+      "surface_id": "SURF_SIDE_01",
+      "panel_id": "PANEL_SIDE_01",
+      "boundary_id": "B_SIDE_01_CABIN_A",
+      "cabin_id": "CABIN_A",
+      "surface_side": "-N",
+      "side_role": "inner",
+      "mountable": true,
+      "derived_from": {
+        "partition_id": "PARTITION_Z0",
+        "operation": "split_side_panel_by_z_mid"
+      }
+    },
+    "FR_CABIN_B_SIDE_01_INNER": {
+      "id": "FR_CABIN_B_SIDE_01_INNER",
+      "surface_id": "SURF_SIDE_01",
+      "panel_id": "PANEL_SIDE_01",
+      "boundary_id": "B_SIDE_01_CABIN_B",
+      "cabin_id": "CABIN_B",
+      "surface_side": "-N",
+      "side_role": "inner",
+      "mountable": true,
+      "derived_from": {
+        "partition_id": "PARTITION_Z0",
+        "operation": "split_side_panel_by_z_mid"
+      }
+    },
+    "FR_CABIN_A_SIDE_02_INNER": {
+      "id": "FR_CABIN_A_SIDE_02_INNER",
+      "surface_id": "SURF_SIDE_02",
+      "panel_id": "PANEL_SIDE_02",
+      "boundary_id": "B_SIDE_02_CABIN_A",
+      "cabin_id": "CABIN_A",
+      "surface_side": "-N",
+      "side_role": "inner",
+      "mountable": true,
+      "derived_from": {
+        "partition_id": "PARTITION_Z0",
+        "operation": "split_side_panel_by_z_mid"
+      }
+    },
+    "FR_CABIN_B_SIDE_02_INNER": {
+      "id": "FR_CABIN_B_SIDE_02_INNER",
+      "surface_id": "SURF_SIDE_02",
+      "panel_id": "PANEL_SIDE_02",
+      "boundary_id": "B_SIDE_02_CABIN_B",
+      "cabin_id": "CABIN_B",
+      "surface_side": "-N",
+      "side_role": "inner",
+      "mountable": true,
+      "derived_from": {
+        "partition_id": "PARTITION_Z0",
+        "operation": "split_side_panel_by_z_mid"
+      }
+    },
+    "FR_CABIN_A_SIDE_03_INNER": {
+      "id": "FR_CABIN_A_SIDE_03_INNER",
+      "surface_id": "SURF_SIDE_03",
+      "panel_id": "PANEL_SIDE_03",
+      "boundary_id": "B_SIDE_03_CABIN_A",
+      "cabin_id": "CABIN_A",
+      "surface_side": "-N",
+      "side_role": "inner",
+      "mountable": true,
+      "derived_from": {
+        "partition_id": "PARTITION_Z0",
+        "operation": "split_side_panel_by_z_mid"
+      }
+    },
+    "FR_CABIN_B_SIDE_03_INNER": {
+      "id": "FR_CABIN_B_SIDE_03_INNER",
+      "surface_id": "SURF_SIDE_03",
+      "panel_id": "PANEL_SIDE_03",
+      "boundary_id": "B_SIDE_03_CABIN_B",
+      "cabin_id": "CABIN_B",
+      "surface_side": "-N",
+      "side_role": "inner",
+      "mountable": true,
+      "derived_from": {
+        "partition_id": "PARTITION_Z0",
+        "operation": "split_side_panel_by_z_mid"
+      }
+    },
+    "FR_CABIN_A_SIDE_04_INNER": {
+      "id": "FR_CABIN_A_SIDE_04_INNER",
+      "surface_id": "SURF_SIDE_04",
+      "panel_id": "PANEL_SIDE_04",
+      "boundary_id": "B_SIDE_04_CABIN_A",
+      "cabin_id": "CABIN_A",
+      "surface_side": "-N",
+      "side_role": "inner",
+      "mountable": true,
+      "derived_from": {
+        "partition_id": "PARTITION_Z0",
+        "operation": "split_side_panel_by_z_mid"
+      }
+    },
+    "FR_CABIN_B_SIDE_04_INNER": {
+      "id": "FR_CABIN_B_SIDE_04_INNER",
+      "surface_id": "SURF_SIDE_04",
+      "panel_id": "PANEL_SIDE_04",
+      "boundary_id": "B_SIDE_04_CABIN_B",
+      "cabin_id": "CABIN_B",
+      "surface_side": "-N",
+      "side_role": "inner",
+      "mountable": true,
+      "derived_from": {
+        "partition_id": "PARTITION_Z0",
+        "operation": "split_side_panel_by_z_mid"
+      }
+    },
+    "FR_CABIN_A_SIDE_05_INNER": {
+      "id": "FR_CABIN_A_SIDE_05_INNER",
+      "surface_id": "SURF_SIDE_05",
+      "panel_id": "PANEL_SIDE_05",
+      "boundary_id": "B_SIDE_05_CABIN_A",
+      "cabin_id": "CABIN_A",
+      "surface_side": "-N",
+      "side_role": "inner",
+      "mountable": true,
+      "derived_from": {
+        "partition_id": "PARTITION_Z0",
+        "operation": "split_side_panel_by_z_mid"
+      }
+    },
+    "FR_CABIN_B_SIDE_05_INNER": {
+      "id": "FR_CABIN_B_SIDE_05_INNER",
+      "surface_id": "SURF_SIDE_05",
+      "panel_id": "PANEL_SIDE_05",
+      "boundary_id": "B_SIDE_05_CABIN_B",
+      "cabin_id": "CABIN_B",
+      "surface_side": "-N",
+      "side_role": "inner",
+      "mountable": true,
+      "derived_from": {
+        "partition_id": "PARTITION_Z0",
+        "operation": "split_side_panel_by_z_mid"
+      }
+    },
+    "FR_CABIN_A_END_NEG_Z_INNER": {
+      "id": "FR_CABIN_A_END_NEG_Z_INNER",
+      "surface_id": "SURF_END_NEG_Z",
+      "panel_id": "PANEL_END_NEG_Z",
+      "boundary_id": "B_END_NEG_Z_FULL",
+      "cabin_id": "CABIN_A",
+      "surface_side": "+N",
+      "side_role": "inner",
+      "mountable": true
+    },
+    "FR_CABIN_B_END_POS_Z_INNER": {
+      "id": "FR_CABIN_B_END_POS_Z_INNER",
+      "surface_id": "SURF_END_POS_Z",
+      "panel_id": "PANEL_END_POS_Z",
+      "boundary_id": "B_END_POS_Z_FULL",
+      "cabin_id": "CABIN_B",
+      "surface_side": "-N",
+      "side_role": "inner",
+      "mountable": true
+    },
+    "FR_CABIN_A_PARTITION_Z0_SIDE": {
+      "id": "FR_CABIN_A_PARTITION_Z0_SIDE",
+      "surface_id": "SURF_PARTITION_Z0",
+      "panel_id": "PANEL_PARTITION_Z0",
+      "boundary_id": "B_PARTITION_Z0_FULL",
+      "cabin_id": "CABIN_A",
+      "surface_side": "-N",
+      "side_role": "partition_side",
+      "mountable": true
+    },
+    "FR_CABIN_B_PARTITION_Z0_SIDE": {
+      "id": "FR_CABIN_B_PARTITION_Z0_SIDE",
+      "surface_id": "SURF_PARTITION_Z0",
+      "panel_id": "PANEL_PARTITION_Z0",
+      "boundary_id": "B_PARTITION_Z0_FULL",
+      "cabin_id": "CABIN_B",
+      "surface_side": "+N",
+      "side_role": "partition_side",
+      "mountable": true
+    }
+  },
+  "mount_example": {
+    "id": "MOUNT_EQ_001",
+    "equipment_id": "EQ_001",
+    "target_face_region_id": "FR_CABIN_A_SIDE_00_INNER",
+    "mount_uv": [
+      500.0,
+      -250.0
+    ],
+    "in_plane_rotation_deg": 0.0,
+    "contact_patch": {
+      "type": "rectangle_uv",
+      "width_u_mm": 120.0,
+      "height_v_mm": 80.0
+    }
+  },
+  "validation_rules": {
+    "boundary": [
+      "Every boundary vertex must provide an explicit uv coordinate.",
+      "Every edge.from and edge.to must reference existing vertices in the same loop.",
+      "Line edges are defined only by their endpoints.",
+      "Arc edges must define center_uv, radius_mm, direction, and sweep_deg.",
+      "Outer loops must be closed and non-self-intersecting.",
+      "Inner loops, if any, must be fully inside the outer loop."
+    ],
+    "face_region": [
+      "surface_id, panel_id, boundary_id, and cabin_id must exist.",
+      "boundary.surface_id must equal face_region.surface_id.",
+      "surface_side must be +N or -N.",
+      "Mounts must reference face_region.id, not surface_id."
+    ],
+    "solidization": [
+      "Thickness belongs to panels, not face_regions.",
+      "Plane panels are solidized by UV-loop bounded-face extrusion along the surface normal.",
+      "Splitting a panel into multiple face_regions must not force splitting the physical solid panel."
+    ]
+  }
+}

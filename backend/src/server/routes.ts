@@ -10,6 +10,7 @@ import { sessionRoutes } from "../sessions/index.js"
 import { authRoutes } from "../system/auth.routes.js"
 import { healthRoutes, remoteToolsRoutes, skillsRoutes } from "../system/index.js"
 import { funasrRoutes } from "../funasr/index.js"
+import { geometryKernelRoutes } from "../geometry-kernel/index.js"
 import { workspaceRoutes, stageLogsRoutes } from "../workspaces/index.js"
 import { responsesCompatRoutes } from "../codex-run/responsesCompat.js"
 
@@ -32,4 +33,5 @@ export async function registerApiRoutes(
   await fastify.register(stageLogsRoutes)
   await fastify.register(cosyVoiceRoutes, { config, logger })
   await fastify.register(funasrRoutes, { config, logger })
+  await fastify.register(geometryKernelRoutes)
 }

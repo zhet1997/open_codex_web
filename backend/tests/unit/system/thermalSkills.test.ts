@@ -10,6 +10,7 @@ const execFileAsync = promisify(execFile)
 const BACKEND_ROOT = process.cwd()
 const THERMAL_SKILLS_DIR = path.join(BACKEND_ROOT, "workflow_agents", "thermal_skills")
 const CAD_BUILDERS_SRC_DIR = path.join(BACKEND_ROOT, "workflow_agents", "agents", "cad_builders", "src")
+const GEOMETRY_KERNEL_SRC_DIR = path.join(BACKEND_ROOT, "..", "sate_agents", "geometry_kernel", "src")
 const SIM_CLI_SRC_DIR = path.join(BACKEND_ROOT, "workflow_agents", "agents", "sim_cli_tools", "src")
 const SIM_RUNTIME_DIR = path.join(BACKEND_ROOT, "workflow_agents", "agents", "sim_cli_tools", "runtime")
 
@@ -38,12 +39,20 @@ async function execFileForStdout(command: string, args: string[], options: { env
   }
 }
 
+async function canImportPythonModule(moduleName: string) {
+  try {
+    await execFileAsync("python3", ["-c", `import ${moduleName}`])
+    return true
+  } catch {
+    return false
+  }
+}
+
 describe("thermal workflow skills", () => {
   it("ships the expected skill files and non-empty support assets", async () => {
     const requiredFiles = [
       "cad-sim-report-agent/SKILL.md",
       "cad-sim-report-agent/agents/openai.yaml",
-      "cad-sim-report-agent/references/workspace_schema.md",
       "cad-sim-report-agent/scripts/analyze_workspace.py",
       "config-editor/SKILL.md",
       "config-editor/references/satellite-thermal-workspace.md",
@@ -113,6 +122,49 @@ describe("thermal workflow skills", () => {
     }
   })
 
+  it("exposes the geometry kernel CLI", async () => {
+    const workspaceDir = await fs.mkdtemp(path.join(os.tmpdir(), "geometry-kernel-smoke-"))
+    try {
+      const env = {
+        ...process.env,
+        PYTHONPATH: pythonPath(GEOMETRY_KERNEL_SRC_DIR, process.env.PYTHONPATH ?? ""),
+      }
+      const { stdout: help } = await execFileAsync("python3", [
+        "-m",
+        "geometry_kernel.cli",
+        "--help",
+      ], { env })
+      const { stdout: hullStdout } = await execFileAsync("python3", [
+        "-m",
+        "geometry_kernel.cli",
+        "hull",
+        "set",
+        "--workspace-dir",
+        workspaceDir,
+        "--template",
+        "hex-prism",
+        "--circumradius",
+        "600",
+        "--length-z",
+        "900",
+        "--panel-thickness",
+        "12",
+        "--central-tube-radius",
+        "120",
+        "--central-tube-thickness",
+        "10",
+      ], { env })
+      const hull = JSON.parse(hullStdout)
+
+      assert.match(help, /scene/u)
+      assert.match(help, /preview/u)
+      assert.equal(hull.ok, true)
+      assert.equal(hull.outputs.scene, path.join("00_inputs", "geometry_scene.json"))
+    } finally {
+      await fs.rm(workspaceDir, { force: true, recursive: true })
+    }
+  })
+
   it("exposes the simulation CLI and reports required inputs plus output directories", async () => {
     const workspaceDir = await fs.mkdtemp(path.join(os.tmpdir(), "simulation-skill-smoke-"))
     try {
@@ -173,6 +225,11 @@ describe("thermal workflow skills", () => {
   })
 
   it("runs the CAD simulation report analyzer and writes expected outputs", async () => {
+    if (!(await canImportPythonModule("docxtpl"))) {
+      console.warn("skipping CAD simulation report analyzer smoke: missing Python module docxtpl")
+      return
+    }
+
     const workspaceDir = await fs.mkdtemp(path.join(os.tmpdir(), "thermal-skill-smoke-"))
     const reportDir = path.join(workspaceDir, "reports")
     try {

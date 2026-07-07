@@ -50,6 +50,7 @@ function getBundledAgentCliSrcDirs() {
   return [
     path.join(BACKEND_ROOT, "workflow_agents", "agents", "freecad_cli_tools", "src"),
     path.join(BACKEND_ROOT, "workflow_agents", "agents", "sim_cli_tools", "src"),
+    path.join(path.resolve(BACKEND_ROOT, ".."), "sate_agents", "geometry_kernel", "src"),
   ].filter(dir => fs.existsSync(dir))
 }
 

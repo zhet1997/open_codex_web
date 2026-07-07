@@ -1,4 +1,8 @@
 import { joinApiPath } from "../../app/apiBase"
+import {
+  WORKSPACE_GEOMETRY_AFTER_GLB_PATH,
+  WORKSPACE_GEOMETRY_KERNEL_PREVIEW_GLB_PATH,
+} from "../agent/constants"
 export { getWorkspaceDisplayName, normalizeWorkspaceDisplayKey } from "./workspaceDisplay"
 
 export type WorkspaceManifestSummary = {
@@ -91,6 +95,26 @@ export function isThermalCadWorkspace(context: WorkspaceIdentity) {
   ].flatMap(getWorkspaceIdentitySegments)
 
   return segments.some(segment => segment === "thermal" || segment === "thermal_catch" || segment === "catch_thermal")
+}
+
+export function isGeometryKernelWorkspace(context: WorkspaceIdentity) {
+  const segments = [
+    context.workspaceName,
+    context.workspaceId,
+    context.workspaceKey,
+    context.workspaceRoot,
+    context.manifestRoot,
+    context.sourceWorkspaceDir,
+    context.versionDir,
+  ].flatMap(getWorkspaceIdentitySegments)
+
+  return segments.some(segment => segment === "geometry_kernel" || segment === "geometrykernel")
+}
+
+export function getDefaultWorkspacePreviewGlbPath(context: WorkspaceIdentity) {
+  if (isGeometryKernelWorkspace(context)) return WORKSPACE_GEOMETRY_KERNEL_PREVIEW_GLB_PATH
+  if (isThermalCadWorkspace(context)) return WORKSPACE_GEOMETRY_AFTER_GLB_PATH
+  return null
 }
 
 export function usesCatchSupportingTable(context: WorkspaceIdentity) {

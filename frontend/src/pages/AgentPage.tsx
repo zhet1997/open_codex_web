@@ -7,7 +7,7 @@ import { useWorkspaceAppState } from '../hooks/useWorkspaceAppState'
 import { formatProgressUpdatedAt, type WorkflowProgressVariant } from './workspace/progressUtils'
 import { useWorkspaceRuntimeData } from './workspace/useWorkspaceRuntimeData'
 import { useWorkspaceVersionState } from './workspace/useWorkspaceVersionState'
-import { getWorkspaceDisplayName, isThermalCadWorkspace } from './workspace/workspaceVersion'
+import { getDefaultWorkspacePreviewGlbPath, getWorkspaceDisplayName } from './workspace/workspaceVersion'
 import { getVisibleWorkspaceSessionState } from './workspace/workspaceSessionVisibility'
 import { AgentProgressRail } from './agent/AgentProgressRail'
 import { AgentConversationPopover } from './agent/AgentConversationPopover'
@@ -20,7 +20,6 @@ import {
   AGENT_HOME_PATH,
   NAV_ITEMS,
   NAV_VIEWS,
-  WORKSPACE_GEOMETRY_AFTER_GLB_PATH,
 } from './agent/constants'
 import type {
   AgentToolView,
@@ -166,12 +165,13 @@ export default function AgentPage() {
     ].filter(Boolean).join("\n").toLowerCase()
     return /derating|降额/.test(marker)
   }, [activeContext.versionDir, activeContext.workspaceId, activeContext.workspaceKey, activeContext.workspaceName])
-  const canUseDefaultModelPreview = isThermalCadWorkspace(activeContext)
+  const defaultModelPreviewGlbPath = getDefaultWorkspacePreviewGlbPath(activeContext)
+  const canUseDefaultModelPreview = !!defaultModelPreviewGlbPath
   const showModelPreview = canUseDefaultModelPreview || lockViewerToComplianceCheck
   const viewerHref = useMemo(() => {
     if (!showModelPreview) return ''
     const params = new URLSearchParams()
-    if (canUseDefaultModelPreview) params.set('glbPath', WORKSPACE_GEOMETRY_AFTER_GLB_PATH)
+    if (defaultModelPreviewGlbPath) params.set('glbPath', defaultModelPreviewGlbPath)
     params.set('theme', agentTheme)
     if (activeContext.workspaceKey) params.set('workspaceKey', activeContext.workspaceKey)
     if (activeContext.workspaceId) params.set('workspaceId', activeContext.workspaceId)
@@ -183,7 +183,7 @@ export default function AgentPage() {
     }
     if (workspaceRefreshNonce > 0) params.set('workspaceVersion', String(workspaceRefreshNonce))
     return `/viewer?${params.toString()}`
-  }, [activeContext.versionDir, activeContext.versionId, activeContext.workspaceId, activeContext.workspaceKey, agentTheme, canUseDefaultModelPreview, lockViewerToComplianceCheck, showModelPreview, workspaceRefreshNonce])
+  }, [activeContext.versionDir, activeContext.versionId, activeContext.workspaceId, activeContext.workspaceKey, agentTheme, defaultModelPreviewGlbPath, lockViewerToComplianceCheck, showModelPreview, workspaceRefreshNonce])
   const showGncConfig = progressVariant === "gnc"
   const navItems = useMemo(() => {
     if (progressVariant === 'check') {

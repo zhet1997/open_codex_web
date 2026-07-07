@@ -19,8 +19,8 @@ import { WorkspaceTopbar } from "./workspace/WorkspaceTopbar"
 import { getVisibleWorkspaceSessionState } from "./workspace/workspaceSessionVisibility"
 import {
   fetchWorkspaceManifest,
+  getDefaultWorkspacePreviewGlbPath,
   getActiveVersion,
-  isThermalCadWorkspace,
   resolveWorkspaceVersionContext,
 } from "./workspace/workspaceVersion"
 import type { WorkflowProgressVariant } from "./workspace/progressUtils"
@@ -30,7 +30,6 @@ import { useWorkspaceVersionState } from "./workspace/useWorkspaceVersionState"
 import "./workspace/WorkspaceSessionPage.css"
 
 const WORKSPACE_HOME_PATH = "/workspace"
-const WORKSPACE_GEOMETRY_AFTER_GLB_PATH = "01_cad/geometry_after.glb"
 const WORKSPACE_PANEL_PARAM_VALUES = ["bom", "log", "model", "cad", "paraview", "comsol"] as const
 
 type ViewerComponentMessage = {
@@ -217,14 +216,15 @@ export function WorkspaceAppleContent({ apiBase, inspectorExtra, modelViewerUrl,
   })
   const selectedLog = logEntries.find(entry => entry.id === selectedLogId) ?? logEntries[0] ?? null
   const externalModelViewerUrl = modelViewerUrl?.trim() ?? ""
-  const canUseDefaultModelPreview = isThermalCadWorkspace(activeContext)
+  const defaultModelPreviewGlbPath = getDefaultWorkspacePreviewGlbPath(activeContext)
+  const canUseDefaultModelPreview = !!defaultModelPreviewGlbPath
   const effectiveShowModel = showModel && (!!externalModelViewerUrl || canUseDefaultModelPreview)
   const hasModelPreview = effectiveShowModel && (!!externalModelViewerUrl || !!activeContext.versionDir)
   const viewerHref = useMemo(() => {
     if (externalModelViewerUrl) return externalModelViewerUrl
     if (!canUseDefaultModelPreview) return ""
     const params = new URLSearchParams()
-    params.set("glbPath", WORKSPACE_GEOMETRY_AFTER_GLB_PATH)
+    params.set("glbPath", defaultModelPreviewGlbPath)
     if (activeContext.workspaceKey) params.set("workspaceKey", activeContext.workspaceKey)
     if (activeContext.workspaceId) params.set("workspaceId", activeContext.workspaceId)
     if (activeContext.versionId) params.set("versionId", activeContext.versionId)
@@ -236,7 +236,7 @@ export function WorkspaceAppleContent({ apiBase, inspectorExtra, modelViewerUrl,
     if (workspaceRefreshNonce > 0) params.set("workspaceVersion", String(workspaceRefreshNonce))
     const query = params.toString()
     return query ? `/viewer?${query}` : "/viewer"
-  }, [activeContext, canUseDefaultModelPreview, externalModelViewerUrl, progressVariant, workspaceRefreshNonce])
+  }, [activeContext, canUseDefaultModelPreview, defaultModelPreviewGlbPath, externalModelViewerUrl, workspaceRefreshNonce])
   const cadHref = getRemoteToolUrl("cad", remoteToolHost)
   const paraviewHref = getRemoteToolUrl("paraview", remoteToolHost)
   const comsolHref = getRemoteToolUrl("comsol", remoteToolHost)
